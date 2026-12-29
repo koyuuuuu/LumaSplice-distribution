@@ -1,0 +1,38 @@
+{
+  "name": "LumaSplice",
+  "identifier": "jp.koyut.lumasplice.source",
+  "sourceURL": "https://raw.githubusercontent.com/koyuuuuu/LumaSplice-distribution/main/source.json",
+  "iconURL": "https://raw.githubusercontent.com/koyuuuuu/LumaSplice-distribution/main/Icon1024.png",
+  "apps": [
+    {
+      "name": "LumaSplice",
+      "bundleIdentifier": "jp.koyut.lumasplice",
+      "developerName": "koyuuuuu",
+      "localizedDescription": "動画・音声の再生、トリム、ミックス、合成、音声抽出と形式変換。",
+      "iconURL": "https://raw.githubusercontent.com/koyuuuuu/LumaSplice-distribution/main/Icon1024.png",
+      "tintColor": "43DCC7",
+      "versions": [
+        {
+          "version": "1.0.4",
+          "buildVersion": "5",
+          "minOSVersion": "16.0",
+          "localizedDescription": "画面上部の矢印から配信版を確認し、LiveContainer用の更新URLをコピーできるようになりました。",
+          "size": 53559,
+          "sha256": "21d1c69102f82787da596cbe694c683afa8bcf9a7c77827eee9103069ba38cc6",
+          "date": "2026-12-29T11:38:39Z",
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.4-build.5/LumaSplice.ipa"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": [
+          {
+            "name": "PhotoLibrary",
+            "usageDescription": "選択した動画を元のライブラリから直接再生・編集します。"
+          }
+        ]
+      }
+    }
+  ],
+  "news": []
+}
