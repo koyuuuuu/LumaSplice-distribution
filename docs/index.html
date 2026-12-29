@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumaSplice の更新</title>
+<style>
+body{background:#080e19;color:#f1f6fb;font:16px/1.7 -apple-system,sans-serif;margin:0}main{max-width:430px;margin:auto;padding:9vh 24px}h1{font-size:34px;letter-spacing:-1px;margin:0}p{color:#bfccdb}a,button{color:#66ecdf}button,.open{display:block;border:0;border-radius:17px;font:inherit;font-weight:600;padding:14px 0;width:100%;text-align:center;margin:12px 0;text-decoration:none;background:#143334}.open{background:#65eddb;color:#082423}small{color:#65eddb}input{box-sizing:border-box;width:100%;background:#15202e;border:0;padding:10px;color:white;border-radius:8px}
+</style><main><small>iPhone　 /　 iOS 16+</small><h1>LumaSplice</h1><p id="version">最新版をインストール・更新</p>
+<p>編集中のファイルを保存し、LiveContainerのアプリ一覧に戻ってから、Safariでこのページを開いてください。</p>
+<a class="open" href="livecontainer://install?url=https%3A%2F%2Fgithub.com%2Fkoyuuuuu%2FLumaSplice-distribution%2Freleases%2Flatest%2Fdownload%2FLumaSplice.ipa">LiveContainerで開く</a>
+<p>更新時は、置き換え先として既存のLumaSpliceを選択します。「新規」を選ぶと別のアプリとして追加されます。</p>
+<button id="copy">更新用URLをコピー</button>
+<input id="url" readonly onclick="this.select()" value="https://github.com/koyuuuuu/LumaSplice-distribution/releases/latest/download/LumaSplice.ipa">
+<p>開かない場合は、LiveContainerの「＋」からURLでのインストールを選び、上のURLを貼り付けてください。</p>
+<a href="https://github.com/koyuuuuu/LumaSplice-distribution/releases/latest/download/LumaSplice.ipa">IPAを直接ダウンロード</a>
+<script>
+const copy=document.querySelector('#copy'),url=document.querySelector('#url');
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(url.value);copy.textContent='コピーしました'}catch{url.select();copy.textContent='選択したURLをコピーしてください'}};
+fetch('https://raw.githubusercontent.com/koyuuuuu/LumaSplice-distribution/main/source.json').then(r=>r.json()).then(j=>{const v=j.apps[0].versions[0];document.querySelector('#version').textContent=v.version+'（build '+v.buildVersion+'）　'+v.localizedDescription}).catch(()=>{});
+</script></main></html>

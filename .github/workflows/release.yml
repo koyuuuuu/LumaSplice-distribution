@@ -1,0 +1,72 @@
+name: Publish verified IPA
+on:
+  push:
+    branches: [incoming]
+    paths: [build.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: lumasplice-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Prepare release
+        run: |
+          set -eu
+          git fetch --depth 1 origin incoming
+          git checkout FETCH_HEAD -- build.json LumaSplice.ipa Icon1024.png
+          python3 - <<'PY'
+          import json, hashlib, datetime, pathlib, re
+          p = pathlib.Path
+          m = json.loads(p('build.json').read_text())
+          v, b = m['version'], m['buildVersion']
+          assert re.fullmatch(r'1\.0\.\d+', v) and b.isdigit()
+          tag = f'v{v}-build.{b}'
+          assert hashlib.sha256(p('LumaSplice.ipa').read_bytes()).hexdigest()==m['sha256']
+          assert p('LumaSplice.ipa').stat().st_size==m['size']
+          root='https://raw.githubusercontent.com/koyuuuuu/LumaSplice-distribution/main'
+          icon=root+'/Icon1024.png'
+          old=json.loads(p('source.json').read_text())['apps'][0]['versions'] if p('source.json').exists() else []
+          if old and int(old[0]['buildVersion'])>=int(b):
+              raise SystemExit(0)
+          m.pop('lastNotes')
+          m.update(date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              downloadURL=f'https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/{tag}/LumaSplice.ipa')
+          app=dict(name='LumaSplice',bundleIdentifier='jp.koyut.lumasplice',developerName='koyuuuuu',
+              localizedDescription='動画・音声の再生、トリム、ミックス、合成、音声抽出と形式変換。',iconURL=icon,
+              tintColor='43DCC7',versions=[m]+old,appPermissions=dict(entitlements=[],privacy=[dict(name='PhotoLibrary',usageDescription='選択した動画を元のライブラリから直接再生・編集します。')]))
+          feed=dict(name='LumaSplice',identifier='jp.koyut.lumasplice.source',sourceURL=root+'/source.json',iconURL=icon,apps=[app],news=[])
+          p('source.json').write_text(json.dumps(feed,indent=2,ensure_ascii=False)+'\n')
+          p('SHA256SUMS.txt').write_text(m['sha256']+'  LumaSplice.ipa\n')
+          p('notes.txt').write_text(m['localizedDescription'])
+          p('tag').write_text(tag)
+          PY
+      - name: Publish and verify before updating catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s tag || exit 0
+          tag=$(cat tag)
+          git config user.name LumaSplice
+          git config user.email release@users.noreply.github.com
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --target "$(git rev-parse FETCH_HEAD)" --title "LumaSplice $tag" --notes-file notes.txt --draft
+          fi
+          if [ "$(gh release view "$tag" --json isDraft -q .isDraft)" = true ]; then
+            gh release upload "$tag" LumaSplice.ipa SHA256SUMS.txt --clobber
+            gh release download "$tag" -p LumaSplice.ipa -D check
+            cmp LumaSplice.ipa check/LumaSplice.ipa
+            gh release edit "$tag" --draft=false --latest
+          fi
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/LumaSplice.ipa" -o verified.ipa
+          cmp LumaSplice.ipa verified.ipa
+          git restore --staged build.json LumaSplice.ipa
+          git add source.json SHA256SUMS.txt Icon1024.png
+          git commit -m "Publish $tag"
+          git push origin HEAD:main
