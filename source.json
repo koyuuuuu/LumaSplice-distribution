@@ -13,6 +13,16 @@
       "tintColor": "43DCC7",
       "versions": [
         {
+          "version": "1.0.7",
+          "buildVersion": "8",
+          "minOSVersion": "16.0",
+          "localizedDescription": "画面左上に「LiveContainerに戻る」を追加しました。編集画面をスクロールしても表示されます。トリムや音量調整、素材の追加後は戻る前に確認します。",
+          "size": 59226,
+          "sha256": "33a8040c84efb6b8b182a15303c2d35ec1ac1e567351477403b503d329619010",
+          "date": "2026-12-29T12:37:14Z",
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.7-build.8/LumaSplice.ipa"
+        },
+        {
           "version": "1.0.6",
           "buildVersion": "7",
           "minOSVersion": "16.0",
