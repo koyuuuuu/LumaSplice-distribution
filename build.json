@@ -1,0 +1,9 @@
+{
+  "version": "1.0.4",
+  "buildVersion": "5",
+  "minOSVersion": "16.0",
+  "localizedDescription": "画面上部の矢印から配信版を確認し、LiveContainer用の更新URLをコピーできるようになりました。",
+  "lastNotes": "画面上部の矢印から配信版を確認し、LiveContainer用の更新URLをコピーできるようになりました。",
+  "size": 53559,
+  "sha256": "21d1c69102f82787da596cbe694c683afa8bcf9a7c77827eee9103069ba38cc6"
+}
