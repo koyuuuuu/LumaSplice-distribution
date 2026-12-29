@@ -7,8 +7,8 @@ iPhone用の動画・音声エディタ。iOS 16以降に対応しています�
 ## LiveContainer
 
 1. 編集を保存してLiveContainerのアプリ一覧に戻ります。
-2. Safariで上の更新ページを開き「LiveContainerで開く」を押します。
-3. 更新時は既存のLumaSpliceを置き換え先に選びます。事前の削除は不要です。
+2. 初回だけSafariで上の更新ページを開き「LiveContainerにソースを登録」を押します。
+3. 「ソース」でLumaSpliceを開き、「インストール」を押します。更新時は既存のLumaSpliceを置き換え先に選びます。事前の削除は不要です。
 
 直接開けない場合は、LiveContainerの「＋」からURLでのインストールを選び、次の固定URLを貼り付けます。アプリ画面上部の下矢印からもこのURLをコピーできます。
 

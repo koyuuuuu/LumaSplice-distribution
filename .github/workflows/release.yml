@@ -35,6 +35,8 @@ jobs:
           if old and int(old[0]['buildVersion'])>=int(b):
               raise SystemExit(0)
           m.pop('lastNotes')
+          for item in [m]+old:
+              item['buildNumber']=str(item['buildVersion'])
           m.update(date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               downloadURL=f'https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/{tag}/LumaSplice.ipa')
           app=dict(name='LumaSplice',bundleIdentifier='jp.koyut.lumasplice',developerName='koyuuuuu',
