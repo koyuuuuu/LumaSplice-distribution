@@ -13,6 +13,16 @@
       "tintColor": "43DCC7",
       "versions": [
         {
+          "version": "1.0.6",
+          "buildVersion": "7",
+          "minOSVersion": "16.0",
+          "localizedDescription": "動画を開いた直後の全画面再生からホームに戻る際、ピクチャーインピクチャーへの移行中に映像が切り離される問題を修正しました。",
+          "size": 57731,
+          "sha256": "e4c9bf5cd0cf478670e1f5deda2a1442f07ed01714504335233c369bc5f99117",
+          "date": "2026-12-29T12:13:04Z",
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.6-build.7/LumaSplice.ipa"
+        },
+        {
           "version": "1.0.5",
           "buildVersion": "6",
           "minOSVersion": "16.0",
