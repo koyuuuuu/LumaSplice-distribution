@@ -20,7 +20,8 @@
           "size": 60402,
           "sha256": "230d09021a89f15c939e0e8db81527954fa9209b1315a7bd7cc84074606f3949",
           "date": "2026-12-29T12:43:09Z",
-          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.8-build.9/LumaSplice.ipa"
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.8-build.9/LumaSplice.ipa",
+          "buildNumber": "9"
         },
         {
           "version": "1.0.7",
@@ -30,7 +31,8 @@
           "size": 59226,
           "sha256": "33a8040c84efb6b8b182a15303c2d35ec1ac1e567351477403b503d329619010",
           "date": "2026-12-29T12:37:14Z",
-          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.7-build.8/LumaSplice.ipa"
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.7-build.8/LumaSplice.ipa",
+          "buildNumber": "8"
         },
         {
           "version": "1.0.6",
@@ -40,7 +42,8 @@
           "size": 57731,
           "sha256": "e4c9bf5cd0cf478670e1f5deda2a1442f07ed01714504335233c369bc5f99117",
           "date": "2026-12-29T12:13:04Z",
-          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.6-build.7/LumaSplice.ipa"
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.6-build.7/LumaSplice.ipa",
+          "buildNumber": "7"
         },
         {
           "version": "1.0.5",
@@ -50,7 +53,8 @@
           "size": 57049,
           "sha256": "b1f1a8e3d3c31d543fcb5a3f94bc7e59cb2a2e115a66a803f7cddba45480e91a",
           "date": "2026-12-29T11:44:06Z",
-          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.5-build.6/LumaSplice.ipa"
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.5-build.6/LumaSplice.ipa",
+          "buildNumber": "6"
         },
         {
           "version": "1.0.4",
@@ -60,7 +64,8 @@
           "size": 53559,
           "sha256": "21d1c69102f82787da596cbe694c683afa8bcf9a7c77827eee9103069ba38cc6",
           "date": "2026-12-29T11:38:39Z",
-          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.4-build.5/LumaSplice.ipa"
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.4-build.5/LumaSplice.ipa",
+          "buildNumber": "5"
         }
       ],
       "appPermissions": {
