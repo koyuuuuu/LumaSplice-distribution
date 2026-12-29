@@ -1,9 +1,9 @@
 {
-  "version": "1.0.7",
-  "buildVersion": "8",
+  "version": "1.0.8",
+  "buildVersion": "9",
   "minOSVersion": "16.0",
-  "localizedDescription": "画面左上に「LiveContainerに戻る」を追加しました。編集画面をスクロールしても表示されます。トリムや音量調整、素材の追加後は戻る前に確認します。",
-  "lastNotes": "画面左上に「LiveContainerに戻る」を追加しました。編集画面をスクロールしても表示されます。トリムや音量調整、素材の追加後は戻る前に確認します。",
-  "size": 59226,
-  "sha256": "33a8040c84efb6b8b182a15303c2d35ec1ac1e567351477403b503d329619010"
+  "localizedDescription": "起動時と前面に戻ったときに新しい版を自動確認し、画面上部に「更新あり」を表示します。LiveContainerのソースに一度登録すれば、次回からURLの貼り付けは不要です。",
+  "lastNotes": "起動時と前面に戻ったときに新しい版を自動確認し、画面上部に「更新あり」を表示します。LiveContainerのソースに一度登録すれば、次回からURLの貼り付けは不要です。",
+  "size": 60402,
+  "sha256": "230d09021a89f15c939e0e8db81527954fa9209b1315a7bd7cc84074606f3949"
 }
