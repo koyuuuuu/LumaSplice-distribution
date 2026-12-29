@@ -13,6 +13,16 @@
       "tintColor": "43DCC7",
       "versions": [
         {
+          "version": "1.0.8",
+          "buildVersion": "9",
+          "minOSVersion": "16.0",
+          "localizedDescription": "起動時と前面に戻ったときに新しい版を自動確認し、画面上部に「更新あり」を表示します。LiveContainerのソースに一度登録すれば、次回からURLの貼り付けは不要です。",
+          "size": 60402,
+          "sha256": "230d09021a89f15c939e0e8db81527954fa9209b1315a7bd7cc84074606f3949",
+          "date": "2026-12-29T12:43:09Z",
+          "downloadURL": "https://github.com/koyuuuuu/LumaSplice-distribution/releases/download/v1.0.8-build.9/LumaSplice.ipa"
+        },
+        {
           "version": "1.0.7",
           "buildVersion": "8",
           "minOSVersion": "16.0",
